@@ -42,10 +42,10 @@ const Loader = ({ onComplete }: LoaderProps) => {
       // 2. Beams growing from BOTH ends toward the center (GPU Compositor translateZ)
       const beamScale = Math.min(1, eased * 1.02);
       if (leftBeamRef.current) {
-        leftBeamRef.current.style.transform = `translateZ(0) scaleX(${beamScale})`;
+        leftBeamRef.current.style.transform = `translateY(-50%) translateZ(0) scaleX(${beamScale})`;
       }
       if (rightBeamRef.current) {
-        rightBeamRef.current.style.transform = `translateZ(0) scaleX(${beamScale})`;
+        rightBeamRef.current.style.transform = `translateY(-50%) translateZ(0) scaleX(${beamScale})`;
       }
 
       // 3. Glints traveling along the beam
@@ -159,11 +159,11 @@ const Loader = ({ onComplete }: LoaderProps) => {
             {/* LEFT DUAL-RAIL BEAM */}
             <div
               ref={leftBeamRef}
-              className="absolute left-0 top-1/2 -translate-y-1/2 origin-left pointer-events-none flex flex-col justify-center z-10 will-change-transform"
+              className="absolute left-0 top-1/2 origin-left pointer-events-none flex flex-col justify-center z-10 will-change-transform"
               style={{
                 width: "calc(50% - 78px)",
                 height: "16px",
-                transform: "translateZ(0) scaleX(0)",
+                transform: "translateY(-50%) translateZ(0) scaleX(0)",
               }}
             >
               {/* Top hairline rail */}
@@ -194,11 +194,11 @@ const Loader = ({ onComplete }: LoaderProps) => {
             {/* RIGHT DUAL-RAIL BEAM */}
             <div
               ref={rightBeamRef}
-              className="absolute right-0 top-1/2 -translate-y-1/2 origin-right pointer-events-none flex flex-col justify-center z-10 will-change-transform"
+              className="absolute right-0 top-1/2 origin-right pointer-events-none flex flex-col justify-center z-10 will-change-transform"
               style={{
                 width: "calc(50% - 78px)",
                 height: "16px",
-                transform: "translateZ(0) scaleX(0)",
+                transform: "translateY(-50%) translateZ(0) scaleX(0)",
               }}
             >
               {/* Top hairline rail */}
